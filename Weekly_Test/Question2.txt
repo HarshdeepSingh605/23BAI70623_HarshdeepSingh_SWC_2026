@@ -1,0 +1,6 @@
+select EXTRACT(MONTH FROM t.event_date) as "Month" , count(DISTINCT t.user_id) as monthly_active_users from
+(select user_id, event_date , lead(event_date) over (partition by user_id order by event_date) as next_event_date
+from
+user_actions) as t
+where (t.next_event_date - t.event_date) <= interval '1 month'
+group by EXTRACT(MONTH FROM t.event_date);

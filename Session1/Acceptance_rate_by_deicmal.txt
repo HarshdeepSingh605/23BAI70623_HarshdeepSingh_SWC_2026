@@ -1,0 +1,9 @@
+-- select * from fb_friend_requests;
+
+select f1.date, (count(*)* 1.0 / (select count(*) from fb_friend_requests where date = f1.date and action = 'sent' )) as percentage_acceptance
+from fb_friend_requests as f1
+inner join
+fb_friend_requests as f2
+on f1.user_id_sender = f2.user_id_sender and f1.user_id_receiver = f2.user_id_receiver
+where f1.action = 'sent' and f2.action = 'accepted'
+group by f1.date
